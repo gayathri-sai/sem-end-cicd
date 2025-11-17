@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  crms-frontend:
+    container_name: crms-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"   # open in browser as http://localhost:3000
+    restart: always
+    environment:
+      - NODE_ENV=production
+    networks:
+      - crms-network
+
+networks:
+  crms-network:
+    driver: bridge
